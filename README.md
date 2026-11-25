@@ -219,4 +219,4 @@ Resposta `201`:
 
 ---
 
-Feito por **Davi Patrício** · [GitHub](https://github.com/DaviHonorioDEV)
+Feito por **Davi Ricardo** · [GitHub](https://github.com/DaviHonorioDEV)
