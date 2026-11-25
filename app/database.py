@@ -1,6 +1,6 @@
 """Conexão com o PostgreSQL usando SQLAlchemy."""
 from sqlalchemy import create_engine
-from sqlalchemy.orm import declarative_base, sessionmaker
+from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 from app.config import DATABASE_URL
 
@@ -11,8 +11,8 @@ engine = create_engine(DATABASE_URL)
 # autocommit=False -> só grava no banco quando chamarmos db.commit()
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
-# Base: classe mãe de todos os models (as tabelas vão herdar dela)
-Base = declarative_base()
+class Base(DeclarativeBase):
+    """Classe mãe de todos os models (as tabelas vão herdar dela)."""
 
 
 def get_db():
