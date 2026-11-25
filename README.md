@@ -219,4 +219,4 @@ Resposta `201`:
 
 ---
 
-Feito por **Davi Ricardo** · [GitHub](https://github.com/DaviHonorioDEV)
+Feito por **Davi Ricardo** · [GitHub](https://github.com/DaviHonorioDEV) · [LinkedIn](https://www.linkedin.com/in/davi-ricardo-patr%C3%ADcio-cunha-306165444/)
