@@ -19,3 +19,6 @@ dados/relatorios/
 # macOS e VS Code
 .DS_Store
 .vscode/
+
+# Anotações pessoais de estudo (ficam só no Mac)
+ESTUDO.md
