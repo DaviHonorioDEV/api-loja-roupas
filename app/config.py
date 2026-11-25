@@ -15,3 +15,11 @@ if not DATABASE_URL:
     raise RuntimeError(
         "DATABASE_URL não definida. Copie .env.example para .env e ajuste os valores."
     )
+
+# Chave secreta que assina os tokens de login (etapa 6)
+SECRET_KEY = os.getenv("SECRET_KEY", "")
+if not SECRET_KEY:
+    raise RuntimeError("SECRET_KEY não definida no .env. Veja o .env.example.")
+
+# Quanto tempo o login vale antes de precisar entrar de novo
+TOKEN_MINUTOS = 60

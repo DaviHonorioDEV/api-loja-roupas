@@ -4,3 +4,6 @@ uvicorn==0.39.0
 sqlalchemy==2.0.58
 psycopg2-binary==2.9.12
 python-dotenv==1.2.1
+bcrypt==5.0.0
+pyjwt==2.15.1
+python-multipart==0.0.20

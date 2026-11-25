@@ -8,6 +8,7 @@ from app.database import get_db
 from app.models import Categoria, Produto
 from app.routers.comum import atualizar_campos, buscar_ou_404
 from app.schemas import ProdutoCreate, ProdutoOut, ProdutoUpdate
+from app.seguranca import usuario_atual
 
 router = APIRouter(prefix="/produtos", tags=["Produtos"])
 
@@ -50,7 +51,7 @@ def buscar(id: int, db: Session = Depends(get_db)):
     return buscar_ou_404(db, Produto, id, "Produto não encontrado")
 
 
-@router.post("", response_model=ProdutoOut, status_code=201)
+@router.post("", response_model=ProdutoOut, status_code=201, dependencies=[Depends(usuario_atual)])
 def criar(dados: ProdutoCreate, db: Session = Depends(get_db)):
     buscar_ou_404(db, Categoria, dados.categoria_id, "Categoria não encontrada")  # a categoria precisa existir
     produto = Produto(**padronizar(dados.model_dump()))
@@ -60,7 +61,7 @@ def criar(dados: ProdutoCreate, db: Session = Depends(get_db)):
     return produto
 
 
-@router.put("/{id}", response_model=ProdutoOut)
+@router.put("/{id}", response_model=ProdutoOut, dependencies=[Depends(usuario_atual)])
 def substituir(id: int, dados: ProdutoCreate, db: Session = Depends(get_db)):
     produto = buscar_ou_404(db, Produto, id, "Produto não encontrado")
     buscar_ou_404(db, Categoria, dados.categoria_id, "Categoria não encontrada")
@@ -70,7 +71,7 @@ def substituir(id: int, dados: ProdutoCreate, db: Session = Depends(get_db)):
     return produto
 
 
-@router.patch("/{id}", response_model=ProdutoOut)
+@router.patch("/{id}", response_model=ProdutoOut, dependencies=[Depends(usuario_atual)])
 def alterar(id: int, dados: ProdutoUpdate, db: Session = Depends(get_db)):
     produto = buscar_ou_404(db, Produto, id, "Produto não encontrado")
     novos = padronizar(dados.model_dump(exclude_unset=True))
@@ -82,7 +83,7 @@ def alterar(id: int, dados: ProdutoUpdate, db: Session = Depends(get_db)):
     return produto
 
 
-@router.delete("/{id}", status_code=204)
+@router.delete("/{id}", status_code=204, dependencies=[Depends(usuario_atual)])
 def apagar(id: int, db: Session = Depends(get_db)):
     produto = buscar_ou_404(db, Produto, id, "Produto não encontrado")
     if produto.itens:

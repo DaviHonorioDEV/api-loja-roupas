@@ -8,6 +8,7 @@ from app.database import get_db
 from app.models import Categoria
 from app.routers.comum import atualizar_campos, buscar_ou_404
 from app.schemas import CategoriaCreate, CategoriaOut, CategoriaUpdate
+from app.seguranca import usuario_atual
 
 # prefix: todas as rotas daqui começam com /categorias
 # tags: agrupa as rotas no /docs
@@ -31,7 +32,7 @@ def buscar(id: int, db: Session = Depends(get_db)):
     return buscar_ou_404(db, Categoria, id, "Categoria não encontrada")
 
 
-@router.post("", response_model=CategoriaOut, status_code=201)
+@router.post("", response_model=CategoriaOut, status_code=201, dependencies=[Depends(usuario_atual)])
 def criar(dados: CategoriaCreate, db: Session = Depends(get_db)):
     checar_nome_livre(db, dados.nome)
     categoria = Categoria(**dados.model_dump())  # ** abre o dicionário: nome=..., descricao=...
@@ -41,7 +42,7 @@ def criar(dados: CategoriaCreate, db: Session = Depends(get_db)):
     return categoria
 
 
-@router.put("/{id}", response_model=CategoriaOut)
+@router.put("/{id}", response_model=CategoriaOut, dependencies=[Depends(usuario_atual)])
 def substituir(id: int, dados: CategoriaCreate, db: Session = Depends(get_db)):
     categoria = buscar_ou_404(db, Categoria, id, "Categoria não encontrada")
     checar_nome_livre(db, dados.nome, id)
@@ -51,7 +52,7 @@ def substituir(id: int, dados: CategoriaCreate, db: Session = Depends(get_db)):
     return categoria
 
 
-@router.patch("/{id}", response_model=CategoriaOut)
+@router.patch("/{id}", response_model=CategoriaOut, dependencies=[Depends(usuario_atual)])
 def alterar(id: int, dados: CategoriaUpdate, db: Session = Depends(get_db)):
     categoria = buscar_ou_404(db, Categoria, id, "Categoria não encontrada")
     novos = dados.model_dump(exclude_unset=True)  # PATCH: só os campos que vieram no JSON
@@ -63,7 +64,7 @@ def alterar(id: int, dados: CategoriaUpdate, db: Session = Depends(get_db)):
     return categoria
 
 
-@router.delete("/{id}", status_code=204)
+@router.delete("/{id}", status_code=204, dependencies=[Depends(usuario_atual)])
 def apagar(id: int, db: Session = Depends(get_db)):
     categoria = buscar_ou_404(db, Categoria, id, "Categoria não encontrada")
     if categoria.produtos:

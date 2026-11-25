@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from app import models
 from app.database import engine, get_db
-from app.routers import categorias, clientes, pedidos, produtos
+from app.routers import auth, categorias, clientes, pedidos, produtos
 
 # Cria no banco as tabelas que ainda não existem
 # (não altera tabelas que já existem: veja o aviso da etapa 2)
@@ -18,6 +18,7 @@ app = FastAPI(
 )
 
 # Registra as rotas de cada arquivo da pasta routers
+app.include_router(auth.router)
 app.include_router(categorias.router)
 app.include_router(produtos.router)
 app.include_router(clientes.router)

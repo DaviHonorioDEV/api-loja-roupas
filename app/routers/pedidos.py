@@ -8,6 +8,7 @@ from app.database import get_db
 from app.models import Cliente, ItemPedido, Pedido, Produto
 from app.routers.comum import buscar_ou_404
 from app.schemas import PedidoCreate, PedidoOut
+from app.seguranca import usuario_atual
 
 router = APIRouter(prefix="/pedidos", tags=["Pedidos"])
 
@@ -32,7 +33,7 @@ def buscar(id: int, db: Session = Depends(get_db)):
     return buscar_ou_404(db, Pedido, id, "Pedido não encontrado")
 
 
-@router.post("", response_model=PedidoOut, status_code=201)
+@router.post("", response_model=PedidoOut, status_code=201, dependencies=[Depends(usuario_atual)])
 def criar(dados: PedidoCreate, db: Session = Depends(get_db)):
     buscar_ou_404(db, Cliente, dados.cliente_id, "Cliente não encontrado")
 
@@ -64,7 +65,7 @@ def criar(dados: PedidoCreate, db: Session = Depends(get_db)):
     return pedido
 
 
-@router.patch("/{id}/cancelar", response_model=PedidoOut)
+@router.patch("/{id}/cancelar", response_model=PedidoOut, dependencies=[Depends(usuario_atual)])
 def cancelar(id: int, db: Session = Depends(get_db)):
     pedido = buscar_ou_404(db, Pedido, id, "Pedido não encontrado")
     if pedido.status == "cancelado":

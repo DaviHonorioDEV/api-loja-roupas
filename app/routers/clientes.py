@@ -8,6 +8,7 @@ from app.database import get_db
 from app.models import Cliente, Endereco
 from app.routers.comum import atualizar_campos, buscar_ou_404
 from app.schemas import ClienteCreate, ClienteOut, ClienteUpdate
+from app.seguranca import usuario_atual
 
 router = APIRouter(prefix="/clientes", tags=["Clientes"])
 
@@ -37,7 +38,7 @@ def buscar(id: int, db: Session = Depends(get_db)):
     return buscar_ou_404(db, Cliente, id, "Cliente não encontrado")
 
 
-@router.post("", response_model=ClienteOut, status_code=201)
+@router.post("", response_model=ClienteOut, status_code=201, dependencies=[Depends(usuario_atual)])
 def criar(dados: ClienteCreate, db: Session = Depends(get_db)):
     checar_email_livre(db, dados.email)
     # exclude: o endereço é outra tabela, então sai do dicionário do cliente
@@ -49,7 +50,7 @@ def criar(dados: ClienteCreate, db: Session = Depends(get_db)):
     return cliente
 
 
-@router.put("/{id}", response_model=ClienteOut)
+@router.put("/{id}", response_model=ClienteOut, dependencies=[Depends(usuario_atual)])
 def substituir(id: int, dados: ClienteCreate, db: Session = Depends(get_db)):
     cliente = buscar_ou_404(db, Cliente, id, "Cliente não encontrado")
     checar_email_livre(db, dados.email, id)
@@ -60,7 +61,7 @@ def substituir(id: int, dados: ClienteCreate, db: Session = Depends(get_db)):
     return cliente
 
 
-@router.patch("/{id}", response_model=ClienteOut)
+@router.patch("/{id}", response_model=ClienteOut, dependencies=[Depends(usuario_atual)])
 def alterar(id: int, dados: ClienteUpdate, db: Session = Depends(get_db)):
     cliente = buscar_ou_404(db, Cliente, id, "Cliente não encontrado")
     novos = dados.model_dump(exclude_unset=True)
@@ -75,7 +76,7 @@ def alterar(id: int, dados: ClienteUpdate, db: Session = Depends(get_db)):
     return cliente
 
 
-@router.delete("/{id}", status_code=204)
+@router.delete("/{id}", status_code=204, dependencies=[Depends(usuario_atual)])
 def apagar(id: int, db: Session = Depends(get_db)):
     cliente = buscar_ou_404(db, Cliente, id, "Cliente não encontrado")
     if cliente.pedidos:
