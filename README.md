@@ -2,6 +2,8 @@
 
 API REST para gerenciar uma loja de roupas online: catálogo de produtos, clientes, pedidos com controle de estoque e área administrativa protegida por login.
 
+🔗 **API no ar:** [api-loja-roupas-di5g.onrender.com/docs](https://api-loja-roupas-di5g.onrender.com/docs) (hospedada no Render, com banco PostgreSQL no Neon). No plano grátis, o primeiro acesso pode levar cerca de 1 minuto.
+
 ![Python](https://img.shields.io/badge/Python-3.9+-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
@@ -215,7 +217,7 @@ Resposta `201`:
 
 - Migrações de banco com Alembic
 - Paginação nas listagens
-- Docker e deploy em nuvem
+- Docker
 
 ---
 
