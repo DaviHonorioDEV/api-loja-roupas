@@ -5,7 +5,9 @@ from sqlalchemy.orm import DeclarativeBase, sessionmaker
 from app.config import DATABASE_URL
 
 # engine: a "ponte" entre o Python e o banco
-engine = create_engine(DATABASE_URL)
+# pool_pre_ping=True: testa a conexão antes de usar. Se o banco na nuvem (Neon)
+# fechou uma conexão parada, o SQLAlchemy descarta e abre outra sozinho.
+engine = create_engine(DATABASE_URL, pool_pre_ping=True)
 
 # SessionLocal: fábrica de sessões. Cada requisição ganha a sua.
 # autocommit=False -> só grava no banco quando chamarmos db.commit()
