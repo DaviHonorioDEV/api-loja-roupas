@@ -1,0 +1,38 @@
+# Roda os testes automaticamente a cada push e pull request
+name: Testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Instalar o Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Instalar as dependências
+        run: pip install -r requirements.txt
+
+      - name: Rodar os testes
+        run: pytest -v
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: testes
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Testar se a imagem Docker monta sem erro
+        run: docker build -t api-loja-roupas .

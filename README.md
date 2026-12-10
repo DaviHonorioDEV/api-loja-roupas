@@ -8,7 +8,8 @@ API REST para gerenciar uma loja de roupas online: catálogo de produtos, client
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
 ![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy_2.0-D71F00?logo=sqlalchemy&logoColor=white)
-![Testes](https://img.shields.io/badge/testes-19%20passando-brightgreen?logo=pytest&logoColor=white)
+[![Testes](https://github.com/DaviHonorioDEV/api-loja-roupas/actions/workflows/testes.yml/badge.svg)](https://github.com/DaviHonorioDEV/api-loja-roupas/actions/workflows/testes.yml)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 
 ---
 
@@ -35,6 +36,8 @@ API REST para gerenciar uma loja de roupas online: catálogo de produtos, client
 | **Pydantic** | schemas de entrada e saída, com validação dos dados |
 | **PyJWT + bcrypt** | tokens de login e hash de senhas |
 | **pytest** | testes automáticos |
+| **Docker** | roda a API + PostgreSQL com um comando |
+| **GitHub Actions** | roda os testes e monta a imagem Docker a cada push |
 
 ## 🗂️ Modelo de dados
 
@@ -114,11 +117,32 @@ api-loja-roupas/
 │   ├── criar_admin.py   # script para criar o administrador
 │   └── routers/         # rotas: auth, categorias, produtos, clientes, pedidos
 ├── tests/               # testes automáticos (pytest)
+├── .github/workflows/   # GitHub Actions: testes a cada push
+├── Dockerfile           # receita da imagem Docker da API
+├── docker-compose.yml   # sobe API + PostgreSQL juntos
 ├── .env.example         # modelo das configurações
 └── requirements.txt
 ```
 
 ## 🚀 Como rodar
+
+### Opção 1: com Docker (mais rápido)
+
+**Pré-requisito:** Docker instalado.
+
+```bash
+git clone https://github.com/DaviHonorioDEV/api-loja-roupas.git
+cd api-loja-roupas
+docker compose up --build
+```
+
+Pronto: a API e o PostgreSQL sobem juntos. Abra **http://localhost:8000/docs**. Para criar o administrador:
+
+```bash
+docker compose exec api python -m app.criar_admin
+```
+
+### Opção 2: sem Docker
 
 **Pré-requisitos:** Python 3.9+ e PostgreSQL.
 
@@ -156,7 +180,7 @@ Abra **http://127.0.0.1:8000/docs** para testar todas as rotas pelo navegador. P
 pytest
 ```
 
-São 19 testes, que rodam num banco SQLite separado (`teste.db`) e não afetam os dados reais. Eles cobrem:
+Os testes também rodam sozinhos no **GitHub Actions** a cada push (veja o selo no topo). São 19 testes, que rodam num banco SQLite separado (`teste.db`) e não afetam os dados reais. Eles cobrem:
 
 - **Login**: rotas protegidas, senha errada, token falso e senha salva com hash
 - **Produtos**: validação (422), nome repetido (409), PATCH parcial e filtros
@@ -217,7 +241,6 @@ Resposta `201`:
 
 - Migrações de banco com Alembic
 - Paginação nas listagens
-- Docker
 
 ---
 

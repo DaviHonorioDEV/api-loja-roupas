@@ -1,0 +1,30 @@
+# Sobe a API + um PostgreSQL com um comando só:
+#   docker compose up --build
+# A documentação fica em http://localhost:8000/docs
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: loja
+      POSTGRES_PASSWORD: loja
+      POSTGRES_DB: loja_roupas
+    volumes:
+      - dados_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U loja -d loja_roupas"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://loja:loja@db:5432/loja_roupas
+      SECRET_KEY: chave-so-para-uso-local-troque-em-producao
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  dados_postgres:

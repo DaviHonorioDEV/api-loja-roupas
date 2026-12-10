@@ -1,0 +1,14 @@
+# O que NÃO entra na imagem Docker
+venv/
+.env
+.git/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+tests/
+logs/
+dados/
+ESTUDO.md
+.DS_Store
+.vscode/
